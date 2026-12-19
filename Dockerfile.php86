@@ -54,7 +54,7 @@ RUN set -ex; \
         pdo_pgsql \
         pdo_mysql \
 		zip \
-	; \
+	;
 RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
 	pie install phpredis/phpredis:^6.4@RC; \
 	pie install php-memcached/php-memcached:dev-master; \
