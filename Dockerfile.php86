@@ -37,6 +37,7 @@ RUN set -ex; \
 		tidy \
         libicu76 \
         libpq5 \
+		curl \
         libpq-dev \
 
           
@@ -55,7 +56,8 @@ RUN set -ex; \
         pdo_mysql \
 		zip \
 	;
-RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+RUN curl -fL --output /usr/local/bin/pie https://github.com/php/pie/releases/download/1.6.4/pie.phar \
+    chmod +x /usr/local/bin/pie  \
 	pie install phpredis/phpredis:^6.4@RC; \
 	pie install php-memcached/php-memcached:dev-master; \
 	docker-php-ext-enable memcached; \
